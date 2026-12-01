@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cocoon × Upper West Side Townhouse — Pricing Strategy</title>
+<meta name="description" content="Pricing strategy proposal from Cocoon Flex Spaces for an Upper West Side townhouse. Prepared for Ari Friedman." />
+<meta name="robots" content="noindex, nofollow" />
+<style>
+  /* ============================================================
+     COCOON BRAND TOKENS
+     Primary: #F54029 (Brilliance / terracotta) + #F5F2E8 (Natural / cream)
+     Accent:  #275453 (Clarity / deep teal), #000000 (Black)
+     Type:    Helvetica Neue — Bold for titles, Medium for headlines, Regular for body
+     ============================================================ */
+  :root {
+    --cream: #F5F2E8;
+    --cream-deep: #ECE7D6;
+    --cream-warm: #EFE9D7;
+    --terracotta: #F54029;
+    --terracotta-soft: #E8593F;
+    --terracotta-deep: #C8331E;
+    --teal: #275453;
+    --teal-soft: #355F5E;
+    --ink: #1A1A1A;
+    --ink-soft: #4A4A4A;
+    --ink-mute: #6B6B6B;
+    --rule: rgba(26,26,26,0.12);
+    --rule-soft: rgba(26,26,26,0.06);
+    --max: 1280px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--terracotta); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* TYPE SCALE */
+  .superhead {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 11px;
+    color: var(--terracotta);
+  }
+  .title {
+    font-weight: 700;
+    font-size: clamp(40px, 7vw, 96px);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+  .title .accent { color: var(--terracotta); }
+  .headline {
+    font-weight: 500;
+    font-size: clamp(24px, 3.2vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    margin: 0 0 0.6em;
+  }
+  .lede {
+    font-weight: 400;
+    font-size: clamp(18px, 1.5vw, 22px);
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin: 0 0 1em;
+  }
+  .body { font-size: 17px; line-height: 1.6; }
+  .caption {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+  }
+  .eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    color: var(--terracotta);
+    margin-bottom: 12px;
+  }
+
+  /* SECTION FRAME */
+  section {
+    padding: clamp(64px, 10vh, 140px) clamp(24px, 5vw, 80px);
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  section + section { border-top: 1px solid var(--rule); }
+  section.tight { padding-top: clamp(48px, 6vh, 80px); padding-bottom: clamp(48px, 6vh, 80px); }
+  section.full { max-width: none; padding-left: 0; padding-right: 0; }
+  section.full > .inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 clamp(24px, 5vw, 80px);
+  }
+  section.cream-deep { background: var(--cream-deep); }
+
+  .logomark { width: 28px; height: 28px; flex: 0 0 auto; }
+  .wordmark { height: 16px; width: auto; flex: 0 0 auto; }
+
+  /* TOP BAR */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(245, 242, 232, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .topbar-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 14px clamp(24px, 5vw, 80px);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .topbar-brand { display: flex; align-items: center; gap: 18px; font-size: 13px; }
+  .topbar-brand .cocoon { display: flex; align-items: center; gap: 10px; padding-right: 18px; }
+  .topbar-brand .divider { width: 1px; height: 22px; background: var(--rule); flex: 0 0 auto; }
+  .topbar-brand .partner {
+    font-weight: 600; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink);
+  }
+  .topbar-meta {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--ink-soft); font-weight: 600;
+  }
+  @media (max-width: 700px) { .topbar-meta { display: none; } }
+
+  /* COVER */
+  .cover {
+    position: relative; background: var(--cream);
+    padding: 0; max-width: none; overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    min-height: 640px;
+  }
+  .cover-text {
+    padding: clamp(40px, 6vw, 80px);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+    background: var(--cream);
+  }
+  .cover-image {
+    position: relative; overflow: hidden;
+    background: var(--cream-deep);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cover-image img { width: 100%; height: 100%; object-fit: cover; }
+  .cover-image .placeholder {
+    color: var(--ink-soft);
+    text-align: center;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    padding: 32px;
+  }
+  .cover-meta {
+    display: grid; gap: 6px; margin-top: 32px;
+    font-size: 13px; line-height: 1.65; color: var(--ink-soft);
+  }
+  .cover-meta strong { color: var(--ink); font-weight: 600; }
+  @media (max-width: 800px) { .cover-grid { grid-template-columns: 1fr; min-height: auto; } }
+
+  /* TWO-COL */
+  .two-col {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: clamp(40px, 6vw, 96px); align-items: start;
+  }
+  .two-col.balanced { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 800px) { .two-col, .two-col.balanced { grid-template-columns: 1fr; } }
+
+  /* CALLOUT BAR */
+  .callout {
+    background: var(--terracotta);
+    color: #FFF;
+    padding: clamp(40px, 6vw, 80px);
+    margin: 0; max-width: none;
+  }
+  .callout.teal { background: var(--teal); }
+  .callout.ink  { background: var(--ink); }
+  .callout .inner {
+    max-width: var(--max); margin: 0 auto;
+    padding: 0 clamp(24px, 5vw, 80px);
+  }
+  .callout .title { color: #FFF; }
+  .callout .superhead { color: rgba(255,255,255,0.88); }
+  .callout .lede { color: rgba(255,255,255,0.92); }
+
+  /* DIVIDER LABEL */
+  .divider-label {
+    display: grid; grid-template-columns: auto 1fr auto;
+    gap: 24px; align-items: center; margin: 0 0 32px;
+  }
+  .divider-label .text {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 700; color: var(--terracotta);
+  }
+  .divider-label .line { height: 1px; background: var(--rule); }
+
+  /* STATS */
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px; margin-top: 32px;
+  }
+  .stat .num {
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700; letter-spacing: -0.02em; line-height: 1;
+    color: var(--terracotta);
+  }
+  .stat .label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--ink-soft); margin-top: 8px; font-weight: 600;
+  }
+  @media (max-width: 700px) { .stat-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* NOTE BOX */
+  .note {
+    background: #FFF;
+    border-left: 3px solid var(--terracotta);
+    padding: 32px 36px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .note p { margin: 0 0 14px; }
+  .note p:last-child { margin-bottom: 0; }
+  .note .signature {
+    margin-top: 18px; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--terracotta); font-weight: 700;
+  }
+
+  /* PRICING TABLE */
+  .price-table {
+    background: #FFF;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    margin-top: 24px;
+  }
+  .price-table .pt-head {
+    background: var(--ink);
+    color: #FFF;
+    padding: 18px 24px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .price-table .pt-head .cat {
+    font-size: 18px; font-weight: 700; letter-spacing: -0.005em;
+  }
+  .price-table .pt-head .meta {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
+    color: rgba(255,255,255,0.78); font-weight: 600;
+    text-align: right;
+  }
+  .price-table .pt-head .meta strong {
+    color: #FFF; font-weight: 700;
+  }
+  .price-table table {
+    width: 100%; border-collapse: collapse; font-size: 14px;
+  }
+  .price-table th, .price-table td {
+    padding: 14px 24px; text-align: left;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: middle;
+  }
+  .price-table th {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--ink-soft); font-weight: 700;
+    background: var(--cream-warm);
+  }
+  .price-table td.tier-name {
+    font-weight: 700; width: 22%;
+  }
+  .price-table td.guests { color: var(--ink-soft); width: 26%; }
+  .price-table td.price {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700; font-size: 16px;
+    text-align: right; width: 26%;
+    color: var(--ink);
+  }
+  .price-table td.delta {
+    font-variant-numeric: tabular-nums;
+    text-align: right; width: 26%;
+    color: var(--terracotta); font-weight: 600; font-size: 13px;
+  }
+  .price-table tr:last-child td { border-bottom: 0; }
+  .price-table tr.payout {
+    background: var(--cream-warm);
+  }
+  .price-table tr.payout td {
+    font-size: 13px; color: var(--ink-soft);
+    border-top: 2px solid var(--ink);
+    padding-top: 16px; padding-bottom: 16px;
+  }
+  .price-table tr.payout td.label {
+    font-weight: 700; color: var(--ink);
+    text-transform: uppercase; letter-spacing: 0.14em; font-size: 11px;
+  }
+  .price-table tr.payout td.amount {
+    text-align: right; font-weight: 700; color: var(--ink);
+    font-size: 15px; font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 700px) {
+    .price-table .pt-head { grid-template-columns: 1fr; gap: 4px; }
+    .price-table .pt-head .meta { text-align: left; }
+    .price-table th, .price-table td { padding: 10px 14px; font-size: 13px; }
+  }
+
+  /* PHASE BLOCKS */
+  .phase-block {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    padding: clamp(28px, 4vw, 48px);
+  }
+  .phase-block.deep { background: var(--cream-deep); }
+  .phase-block + .phase-block { margin-top: 32px; }
+  .phase-header {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 24px;
+    align-items: end; margin-bottom: 8px;
+    padding-bottom: 18px; border-bottom: 1px solid var(--rule);
+  }
+  .phase-num {
+    font-size: clamp(64px, 6vw, 88px);
+    font-weight: 700; line-height: 0.8;
+    color: var(--terracotta);
+    letter-spacing: -0.04em;
+  }
+  .phase-title-block .phase-tag {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--ink-soft); font-weight: 700; margin-bottom: 6px;
+  }
+  .phase-title-block .phase-title {
+    font-size: clamp(24px, 3vw, 36px); font-weight: 700;
+    letter-spacing: -0.015em; line-height: 1.1; margin: 0;
+  }
+  .phase-trigger {
+    text-align: right;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--terracotta); font-weight: 700;
+  }
+  .phase-trigger .amount {
+    display: block; font-size: 22px; color: var(--ink);
+    letter-spacing: -0.01em; margin-top: 4px;
+  }
+  .phase-summary {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    margin: 22px 0 0;
+    padding: 18px 0;
+    font-size: 14px; line-height: 1.55; color: var(--ink-soft);
+  }
+  .phase-summary .label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--terracotta); font-weight: 700; margin-bottom: 6px;
+    display: block;
+  }
+  @media (max-width: 700px) {
+    .phase-header { grid-template-columns: 1fr; gap: 8px; }
+    .phase-trigger { text-align: left; }
+    .phase-summary { grid-template-columns: 1fr; }
+  }
+
+  /* COMPARE TABLE */
+  .compare {
+    width: 100%; border-collapse: collapse;
+    background: #FFF; margin-top: 24px;
+    border: 1px solid var(--rule);
+  }
+  .compare th, .compare td {
+    padding: 16px 22px; text-align: left;
+    border-bottom: 1px solid var(--rule-soft);
+    font-size: 14px; vertical-align: top;
+  }
+  .compare th {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--ink-soft); font-weight: 700;
+    background: var(--cream-warm);
+  }
+  .compare td.attr {
+    font-weight: 700; width: 28%;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    font-size: 11px;
+    color: var(--ink);
+  }
+  .compare td.escondida { color: var(--ink-soft); width: 36%; }
+  .compare td.grand     { color: var(--ink); width: 36%; font-weight: 500; }
+  .compare tr:last-child td { border-bottom: 0; }
+
+  /* WALK STEPS */
+  .walk {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px; margin-top: 48px;
+  }
+  .walk .step {
+    border-top: 2px solid var(--terracotta);
+    padding-top: 24px;
+  }
+  .walk .step-num {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--terracotta); font-weight: 700; margin-bottom: 10px;
+  }
+  .walk .step h4 {
+    font-size: 22px; font-weight: 600; margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .walk .step p {
+    margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.55;
+  }
+  @media (max-width: 800px) { .walk { grid-template-columns: 1fr; } }
+
+  /* TIMELINE */
+  .timeline {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 0;
+    margin-top: 32px;
+  }
+  .timeline .row {
+    display: contents;
+  }
+  .timeline .row > * {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .timeline .row:last-child > * { border-bottom: 0; }
+  .timeline .when {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--terracotta); font-weight: 700;
+    padding-right: 24px;
+  }
+  .timeline .what h5 {
+    font-size: 16px; font-weight: 700; margin: 0 0 6px;
+    letter-spacing: -0.005em;
+  }
+  .timeline .what p {
+    margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.55;
+  }
+  @media (max-width: 700px) {
+    .timeline { grid-template-columns: 1fr; }
+    .timeline .when { padding-bottom: 6px; }
+  }
+
+  /* AREAS LIST */
+  .areas {
+    display: grid; gap: 0;
+    border-top: 1px solid var(--rule);
+    margin-top: 16px;
+  }
+  .areas .area {
+    display: grid; grid-template-columns: 26px 1fr auto; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid var(--rule-soft);
+    align-items: baseline;
+  }
+  .areas .area .mark {
+    font-size: 11px; font-weight: 700;
+    color: var(--terracotta); letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .areas .area .mark.dim { color: var(--ink-mute); }
+  .areas .area .name {
+    font-size: 15px; font-weight: 600; letter-spacing: -0.005em;
+  }
+  .areas .area .name span {
+    display: block; font-weight: 400;
+    color: var(--ink-soft); font-size: 13px; margin-top: 2px;
+  }
+  .areas .area .state {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em;
+    font-weight: 700; color: var(--terracotta);
+    white-space: nowrap;
+  }
+  .areas .area .state.dim { color: var(--ink-mute); }
+  .areas .area .state.locked {
+    color: var(--ink-soft);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: clamp(48px, 6vw, 80px) clamp(24px, 5vw, 80px);
+  }
+  footer .inner {
+    max-width: var(--max); margin: 0 auto;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px;
+  }
+  footer .sig p { margin: 0 0 12px; }
+  footer .sig .name {
+    font-size: 18px; font-weight: 700; margin-top: 18px; color: #FFF;
+  }
+  footer .sig .role {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--terracotta); font-weight: 700; margin-top: 4px;
+  }
+  footer .meta {
+    font-size: 12px; line-height: 1.7;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: rgba(255,255,255,0.62);
+  }
+  footer .meta strong { color: #FFF; }
+  @media (max-width: 700px) {
+    footer .inner { grid-template-columns: 1fr; }
+  }
+
+  /* PLACEHOLDER NOTICE */
+  .placeholder-notice {
+    background: #FFF4E6;
+    border: 1px dashed var(--terracotta);
+    color: var(--terracotta-deep);
+    padding: 14px 22px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-brand">
+      <span class="cocoon">
+        <img class="logomark" src="img/cocoon/mark-128.png" alt="Cocoon" />
+        <img class="wordmark" src="img/cocoon/wordmark-320.png" alt="Cocoon Flex Spaces" />
+      </span>
+      <span class="divider"></span>
+      <span class="partner">Upper West Side Townhouse</span>
+    </div>
+    <div class="topbar-meta">Pricing Strategy &middot; December 2026</div>
+  </div>
+</div>
+<section class="cover full">
+  <div class="cover-grid">
+    <div class="cover-text">
+      <div>
+        <div class="superhead">Pricing strategy &middot; Prepared for Ari Friedman</div>
+        <h1 class="title">A townhouse<br/>built for<br/>the <span class="accent">camera.</span></h1>
+        <p class="lede" style="margin-top:24px; max-width: 520px;">A production-first pricing strategy for your Upper West Side townhouse: $10,000 to you for every shoot day, built around the family that lives in it.</p>
+      </div>
+      <div class="cover-meta">
+        <div><strong>Property</strong> &nbsp;·&nbsp; Upper West Side, Manhattan &middot; address kept confidential</div>
+        <div><strong>Approx. size</strong> &nbsp;·&nbsp; ~9,000 sqft &middot; six floors + basement &middot; elevator</div>
+        <div><strong>Built</strong> &nbsp;·&nbsp; 1898 &middot; Clarence True, Renaissance Revival</div>
+        <div><strong>Focus</strong> &nbsp;·&nbsp; Film, TV, commercial &amp; photo productions</div>
+        <div><strong>Prepared for</strong> &nbsp;·&nbsp; Ari Friedman</div>
+        <div><strong>Prepared by</strong> &nbsp;·&nbsp; Eduard Monteagudo Martín, Cocoon Flex Spaces</div>
+        <div><strong>Date</strong> &nbsp;·&nbsp; December 1, 2026</div>
+      </div>
+    </div>
+    <div class="cover-image">
+      <img src="img/property/living.jpg" alt="Parlor-floor living room with crystal chandelier and tall leaded windows" />
+    </div>
+  </div>
+</section>
+<section>
+  <div class="divider-label">
+    <span class="text">A note from Eduard</span>
+    <span class="line"></span>
+    <span class="text" style="color:var(--ink-soft);">01</span>
+  </div>
+  <div class="two-col">
+    <div>
+      <h2 class="headline" style="margin:0;">A pricing model<br/>built around your family.</h2>
+    </div>
+    <div class="note">
+      <p>Ari,</p>
+      <p>Thank you again for the FaceTime walkthrough. I came off the call with a clear picture: this is a Main Portfolio house, and on scale and production appeal it belongs in the top tier of what we list.</p>
+      <p>This document is the pricing strategy we’d propose to launch with. It’s anchored to <strong>Casa Joy</strong>, our closest comparable for a large Manhattan townhouse that productions book, and goes straight to market at its full rate — no introductory release price. Productions only, as you asked, with a 10-hour minimum and a floor of <strong>$10,000 to you for every shoot day</strong>.</p>
+      <p>Throughout the deck, “your family” reflects what you told me: this is your home first. The pricing, the call times and the calendar rules are built so the house earns without taking over your life — and so productions deal with us, never with you.</p>
+      <p class="signature">— Eduard</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="divider-label">
+    <span class="text">The property at a glance</span>
+    <span class="line"></span>
+    <span class="text" style="color:var(--ink-soft);">02</span>
+  </div>
+  <h2 class="headline">A six-floor Clarence True townhouse on a quiet Upper West Side block.</h2>
+  <p class="lede" style="max-width: 760px;">Around 9,000 square feet over six floors, original plaster and woodwork, six working fireplaces, an elevator from the garden level to the fifth floor, a planted garden and a roof terrace with river views. Few houses give a production this many looks under one roof.</p>
+  <div class="stat-grid">
+    <div class="stat">
+      <div class="num">~9,000</div>
+      <div class="label">Square feet</div>
+    </div>
+    <div class="stat">
+      <div class="num">6</div>
+      <div class="label">Floors + basement</div>
+    </div>
+    <div class="stat">
+      <div class="num">6</div>
+      <div class="label">Working fireplaces</div>
+    </div>
+    <div class="stat">
+      <div class="num">~910</div>
+      <div class="label">Sq ft outdoor</div>
+    </div>
+  </div>
+  <div class="two-col" style="margin-top: 64px;">
+    <div>
+      <div class="eyebrow">Bookable areas — at launch</div>
+      <div class="areas">
+        <div class="area">
+          <span class="mark">A</span>
+          <span class="name">Garden level
+            <span>Marble gallery, chef’s kitchen with brick oven, garden.</span>
+          </span>
+          <span class="state">Available</span>
+        </div>
+        <div class="area">
+          <span class="mark">B</span>
+          <span class="name">Parlor floor
+            <span>Living room, dining room for 18, butler’s pantry.</span>
+          </span>
+          <span class="state">Available</span>
+        </div>
+        <div class="area">
+          <span class="mark">C</span>
+          <span class="name">Third to fifth floors
+            <span>Primary suite, bedrooms and study; per shoot, family permitting.</span>
+          </span>
+          <span class="state">Available</span>
+        </div>
+        <div class="area">
+          <span class="mark">D</span>
+          <span class="name">Sixth floor &amp; roof
+            <span>Solarium and roof terrace with Hudson River views.</span>
+          </span>
+          <span class="state">Available</span>
+        </div>
+        <div class="area">
+          <span class="mark dim">E</span>
+          <span class="name" style="color: var(--ink-mute);">Basement
+            <span>Possible crew holding and gear staging.</span>
+          </span>
+          <span class="state locked">To confirm</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow">What this house does best</div>
+      <p class="body" style="color: var(--ink-soft); margin: 0 0 18px;">
+        <strong style="color: var(--ink);">Film &amp; TV.</strong>
+        Period rooms, a sweeping stair and six floors of distinct looks let a production move scene to scene without a company move.
+      </p>
+      <p class="body" style="color: var(--ink-soft); margin: 0 0 18px;">
+        <strong style="color: var(--ink);">Commercials.</strong>
+        Elevator load-in, a chef’s kitchen and a modern marble level beside classic parlors cover lifestyle, food and luxury briefs.
+      </p>
+      <p class="body" style="color: var(--ink-soft); margin: 0 0 18px;">
+        <strong style="color: var(--ink);">Editorial &amp; fashion stills.</strong>
+        Chandeliers, carved fireplaces, leaded windows and a roof terrace give photographers a full day of setups.
+      </p>
+      <p class="body" style="color: var(--ink-soft); margin: 0;">
+        <strong style="color: var(--ink);">Brand content &amp; showroom days.</strong>
+        Billed at the production rate: one house, dressed once, shot many ways.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="full" style="padding: clamp(48px, 8vh, 96px) 0;">
+  <div class="inner">
+  <div class="divider-label">
+    <span class="text">The house, in pictures</span>
+    <span class="line"></span>
+    <span class="text" style="color:var(--ink-soft);">Mosaic</span>
+  </div>
+    <p class="lede" style="max-width: 720px; margin-bottom: 32px;">A first look at the house, from the photos you shared. We’ll re-shoot with Cocoon’s photographer during the walkthrough visit for the listing.</p>
+  </div>
+  <div class="inner mosaic">
+    <style>
+      .mosaic-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr 1fr;
+        grid-auto-rows: 240px;
+        gap: 14px;
+      }
+      .mosaic-grid .frame {
+        position: relative;
+        overflow: hidden;
+        background: var(--cream-deep);
+        border: 1px solid var(--rule);
+      }
+      .mosaic-grid .frame img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .mosaic-grid .frame.hero { grid-column: span 2; grid-row: span 2; }
+      .mosaic-grid .frame.tall { grid-row: span 2; }
+      .mosaic-grid .frame.wide { grid-column: span 2; }
+
+      .mosaic-grid .frame .ph {
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        text-align: center;
+        color: var(--ink-soft);
+        gap: 8px;
+        padding: 24px;
+      }
+      .mosaic-grid .frame .ph .lab {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--terracotta);
+        font-weight: 700;
+      }
+      .mosaic-grid .frame .ph .nm {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+        letter-spacing: -0.005em;
+      }
+      .mosaic-grid .frame .ph .hint {
+        font-size: 11px;
+        color: var(--ink-mute);
+        max-width: 220px;
+        line-height: 1.4;
+      }
+
+      @media (max-width: 900px) {
+        .mosaic-grid {
+          grid-template-columns: 1fr 1fr;
+          grid-auto-rows: 200px;
+        }
+        .mosaic-grid .frame.hero { grid-column: span 2; grid-row: span 2; }
+        .mosaic-grid .frame.tall { grid-row: span 1; }
+        .mosaic-grid .frame.wide { grid-column: span 2; }
+      }
+      @media (max-width: 560px) {
+        .mosaic-grid {
+          grid-template-columns: 1fr;
+          grid-auto-rows: 240px;
+        }
+        .mosaic-grid .frame.hero, .mosaic-grid .frame.tall,
+        .mosaic-grid .frame.wide { grid-column: auto; grid-row: auto; }
+      }
+    </style>
+    <div class="mosaic-grid">
+      <div class="frame hero">
+        <img src="img/property/living.jpg" alt="Parlor living room with chandelier and leaded windows" />
+      </div>
+      <div class="frame ">
+        <img src="img/property/dining.jpg" alt="Wood-paneled dining room with three chandeliers" />
+      </div>
+      <div class="frame tall">
+        <img src="img/property/gallery.jpg" alt="Marble gallery level with stone fireplace and curved staircase" />
+      </div>
+      <div class="frame ">
+        <img src="img/property/garden.jpg" alt="Garden with dining table and wood-paneled walls" />
+      </div>
+      <div class="frame ">
+        <img src="img/property/roof.jpg" alt="Roof terrace with lounge seating and fire table" />
+      </div>
+      <div class="frame wide">
+        <img src="img/property/bedroom.jpg" alt="Bedroom with chandelier and marble fireplace" />
+      </div>
+    </div>
+    <p class="caption" style="margin-top: 18px; color: var(--ink-mute);">Six selections from your preview photos. Listing photography is taken during the walkthrough visit.</p>
+  </div>
+</section>
+<section class="callout teal full">
+  <div class="inner">
+    <div class="superhead">How this pricing is structured</div>
+    <h2 class="title" style="font-size: clamp(36px, 6vw, 72px); margin: 18px 0 22px;">One category.<br/>Priced for the shoot day.</h2>
+    <p class="lede" style="max-width: 820px;">We list the house for productions only — film, TV, commercials and stills, plus brand-content and showroom days at the same rate. Every booking is a full 10-hour day at minimum, and every day returns at least $10,000 to you. No release price: the house launches at its full rate.</p>
+  </div>
+</section>
+<section>
+  <div class="divider-label">
+    <span class="text">Pricing</span>
+    <span class="line"></span>
+    <span class="text" style="color:var(--ink-soft);">03</span>
+  </div>
+  <div class="phase-block">
+    <div class="phase-header">
+      <div class="phase-num">01</div>
+      <div class="phase-title-block">
+        <div class="phase-tag">Live from launch &middot; no release period</div>
+        <h3 class="phase-title">The whole house, for productions.</h3>
+      </div>
+      <div class="phase-trigger">
+        Floor to you<span class="amount">$10,000 / day</span>
+      </div>
+    </div>
+    <div class="phase-summary">
+      <div>
+        <span class="label">Bookable footprint</span>
+        Garden level through the roof terrace, family permitting on the bedroom floors. Basement holding to confirm on the walkthrough.
+      </div>
+      <div>
+        <span class="label">No release price</span>
+        Most new listings open with a discounted intro period. This house doesn’t need one: it goes to market at its full rate from day one, like our top-tier houses.
+      </div>
+    </div>
+    <div class="phase-summary" style="margin-top: 12px; padding-top: 18px; border-top: 1px solid var(--rule);">
+      <div>
+        <span class="label">Anchored to Casa Joy, priced above it</span>
+        Casa Joy books productions at $1,500/hr with an 8-hour minimum. Your house is larger, has more looks per floor and hosts productions only in full 10-hour days, so it opens at <strong style="color:var(--ink);">$2,000/hr</strong>.
+      </div>
+      <div>
+        <span class="label">$10,000 to you, every day</span>
+        10 hours at the Tier 1 rate, with your 50% share, is $10,000 — the smallest shoot day the house will take. Larger crews and longer days pay more.
+      </div>
+    </div>
+    <div class="price-table">
+      <div class="pt-head">
+        <div class="cat">Productions</div>
+        <div class="meta">Code &middot; <strong>P</strong> &nbsp;·&nbsp; Minimum &middot; <strong>10 hours</strong></div>
+        <div class="meta">Cap &middot; <strong>60 crew</strong></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Tier</th><th>Crew / on-site</th><th style="text-align:right;">Hourly rate</th><th style="text-align:right;">Increase</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="tier-name">Tier 1 (Base)</td><td class="guests">1 – 14</td><td class="price">$2,000</td><td class="delta">—</td></tr>
+          <tr><td class="tier-name">Tier 2</td><td class="guests">15 – 29</td><td class="price">$2,200</td><td class="delta">+10%</td></tr>
+          <tr><td class="tier-name">Tier 3</td><td class="guests">30 – 44</td><td class="price">$2,420</td><td class="delta">+10%</td></tr>
+          <tr><td class="tier-name">Tier 4</td><td class="guests">45 – 60</td><td class="price">$2,710</td><td class="delta">+12%</td></tr>
+          <tr class="payout">
+            <td class="label" colspan="2">Minimum payout to you · 10 hrs at Tier 1, direct booking, 50% split</td>
+            <td class="amount" colspan="2">$10,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="price-table">
+      <div class="pt-head">
+        <div class="cat">Showrooms &amp; Brand Content</div>
+        <div class="meta">Code &middot; <strong>S</strong> &nbsp;·&nbsp; Minimum &middot; <strong>10 hours</strong></div>
+        <div class="meta">Cap &middot; <strong>60 guests</strong></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Tier</th><th>Guests / crew</th><th style="text-align:right;">Hourly rate</th><th style="text-align:right;">Increase</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="tier-name">Tier 1 (Base)</td><td class="guests">1 – 14</td><td class="price">$2,000</td><td class="delta">—</td></tr>
+          <tr><td class="tier-name">Tier 2</td><td class="guests">15 – 29</td><td class="price">$2,200</td><td class="delta">+10%</td></tr>
+          <tr><td class="tier-name">Tier 3</td><td class="guests">30 – 44</td><td class="price">$2,420</td><td class="delta">+10%</td></tr>
+          <tr><td class="tier-name">Tier 4</td><td class="guests">45 – 60</td><td class="price">$2,710</td><td class="delta">+12%</td></tr>
+          <tr class="payout">
+            <td class="label" colspan="2">Minimum payout to you · 10 hrs at Tier 1, direct booking, 50% split</td>
+            <td class="amount" colspan="2">$10,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="divider-label">
+    <span class="text">Direct comparison</span>
+    <span class="line"></span>
+    <span class="text" style="color:var(--ink-soft);">04</span>
+  </div>
+  <h2 class="headline">Where your townhouse sits against Casa Joy.</h2>
+  <table class="compare">
+    <thead>
+      <tr>
+        <th>Attribute</th>
+        <th>Casa Joy</th>
+        <th>Your townhouse</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="attr">Tier-1 production rate</td>
+        <td class="escondida">$1,500 / hr</td>
+        <td class="grand">$2,000 / hr</td>
+      </tr>
+      <tr>
+        <td class="attr">Minimum booking</td>
+        <td class="escondida">8 hours</td>
+        <td class="grand">10 hours — full shoot days only</td>
+      </tr>
+      <tr>
+        <td class="attr">Day at the minimum</td>
+        <td class="escondida">$12,000 (8 hours)</td>
+        <td class="grand">$20,000 (10 hours)</td>
+      </tr>
+      <tr>
+        <td class="attr">Owner payout, minimum day</td>
+        <td class="escondida">$6,000</td>
+        <td class="grand">$10,000</td>
+      </tr>
+      <tr>
+        <td class="attr">Categories at launch</td>
+        <td class="escondida">All five</td>
+        <td class="grand">Productions, plus showroom &amp; brand-content days</td>
+      </tr>
+      <tr>
+        <td class="attr">Release price</td>
+        <td class="escondida">—</td>
+        <td class="grand">None: full rate from launch</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section>
+  <div class="divider-label">
+    <span class="text">How the price moves</span>
+    <span class="line"></span>
+    <span class="text" style="color:var(--ink-soft);">05</span>
+  </div>
+  <div class="two-col">
+    <div>
+      <h2 class="headline" style="margin:0;">Full rate from day one.<br/>Reviewed every quarter.</h2>
+    </div>
+    <div class="body" style="color: var(--ink-soft);">
+      <p>We skip the release period and go straight to market at the full rate. The $10,000 floor per shoot day doesn’t move.</p>
+      <p>Every quarter we look at what the market paid, what we declined and how fast productions book. If demand is strong, we propose an increase; if a tier meets resistance, we look at the tier structure, never below your floor.</p>
+      <p><strong style="color: var(--ink);">Every change is proposed to you before it goes live.</strong> You keep the final say on pricing, dates and which productions come in.</p>
+    </div>
+  </div>
+  <div class="walk" style="margin-top: 56px;">
+    <div class="step">
+      <div class="step-num">Launch</div>
+      <h4>Full rate.</h4>
+      <p>$2,000/hr, 10-hour minimum, $10,000 to you per day from the first booking.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Every quarter</div>
+      <h4>Review together.</h4>
+      <p>What productions paid, what we declined and what to adjust.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Ongoing</div>
+      <h4>Find the ceiling.</h4>
+      <p>We watch conversion, location-manager feedback and competing houses, and stop raising the day it costs us bookings.</p>
+    </div>
+  </div>
+</section>
+<section class="cream-deep">
+  <div class="divider-label">
+    <span class="text">Disruption awareness</span>
+    <span class="line"></span>
+    <span class="text" style="color:var(--ink-soft);">06</span>
+  </div>
+  <h2 class="headline">Pricing that respects how your family lives in the house.</h2>
+  <p class="lede" style="max-width: 760px;">A shoot day in a family home is a different ask than one in an empty venue. We’re building three rules into the engine so every booking fits your household.</p>
+  <div class="two-col" style="margin-top: 40px;">
+    <div>
+      <div class="eyebrow">Call times &amp; the family premium</div>
+      <p class="body" style="color: var(--ink-soft);">
+        Standard shoot days run between <strong style="color: var(--ink);">8 AM and 8 PM</strong>. A call before 8 AM or a wrap after 10 PM while your family is home adds a <strong style="color: var(--ink);">+15% to +25% premium</strong> on the hourly rate, shown to the production as part of the quote.
+      </p>
+      <p class="body" style="color: var(--ink-soft);">
+        When you’re travelling, the premium is waived. We’ll track your travel dates in a shared availability view after signing.
+      </p>
+    </div>
+    <div>
+      <div class="eyebrow">Family relocation fee</div>
+      <p class="body" style="color: var(--ink-soft);">
+        If a production needs the house overnight, or a pre-dawn call that means your family has to leave, we quote a <strong style="color: var(--ink);">relocation fee</strong> on top of the booking, paid to you. We’ll agree the amount together.
+      </p>
+      <p class="body" style="color: var(--ink-soft);">
+        Productions that can’t work within these rules don’t get booked. No exceptions without your OK.
+      </p>
+    </div>
+  </div>
+  <div class="walk aligned" style="margin-top: 56px;">
+    <div class="step">
+      <div class="step-num">Owner override 01</div>
+      <h4>Hard veto on dates.</h4>
+      <p>Birthdays, holidays, school events — you block them and they’re never shown as bookable.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Owner override 02</div>
+      <h4>Final approval per booking.</h4>
+      <p>We vet and quote every production. Nothing confirms without your green light, and you never deal with the client.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Owner override 03</div>
+      <h4>Pricing review every quarter.</h4>
+      <p>Every 90 days we review what the market paid, what we declined and what to adjust.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="divider-label">
+    <span class="text">Production terms</span>
+    <span class="line"></span>
+    <span class="text" style="color:var(--ink-soft);">07</span>
+  </div>
+  <h2 class="headline">How shoot days are run and billed.</h2>
+  <p class="lede" style="max-width: 760px;">Two of these are new proposals for your house, marked below. The rest is how every Cocoon production runs.</p>
+  <div class="walk" style="margin-top: 56px;">
+    <div class="step">
+      <div class="step-num">Standard</div>
+      <h4>Overtime at 1.5×.</h4>
+      <p>Hours past the booked day are billed at 1.5× the hourly rate, to the exact minute. Your share of overtime rises with it.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Proposed</div>
+      <h4>Prep &amp; wrap days at 50%.</h4>
+      <p>Art-department prep and strike days billed at half the day rate, with a Casa Manager on site.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Proposed</div>
+      <h4>Multi-day at 10% off from day three.</h4>
+      <p>Three or more consecutive shoot days get 10% off from the third day, to win TV and longer jobs.</p>
+    </div>
+  </div>
+  <div class="walk" style="margin-top: 56px;">
+    <div class="step">
+      <div class="step-num">Standard</div>
+      <h4>A Casa Manager, always.</h4>
+      <p>On site for prep, shoot and strike. They film the house before check-in to document its condition.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Standard</div>
+      <h4>Insured productions.</h4>
+      <p>Every production sends a certificate of insurance naming you before it arrives, with a security deposit where needed.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Standard</div>
+      <h4>Cleaning, reset &amp; repairs.</h4>
+      <p>Cleaning and the Casa Manager are billed to the client on top of the space fee. Any repair is quoted and charged to the production.</p>
+    </div>
+  </div>
+</section>
+<section class="cream-deep">
+  <div class="divider-label">
+    <span class="text">Discretion &amp; representation</span>
+    <span class="line"></span>
+    <span class="text" style="color:var(--ink-soft);">08</span>
+  </div>
+  <h2 class="headline">What you asked for, built in.</h2>
+  <div class="two-col" style="margin-top: 40px;">
+    <div>
+      <div class="eyebrow">Your address stays private</div>
+      <p class="body" style="color: var(--ink-soft);">
+        The address never appears in listings, credits, press or marketing. Only a confirmed, insured production receives it, shortly before the shoot.
+      </p>
+      <p class="body" style="color: var(--ink-soft);">
+        Location agents and scouts see photos and a neighborhood, not a street.
+      </p>
+    </div>
+    <div>
+      <div class="eyebrow">Productions deal with us</div>
+      <p class="body" style="color: var(--ink-soft);">
+        Cocoon holds the contract with the production, collects payment and handles any damage claim. You get the payout and a Casa Manager’s report — not the phone calls.
+      </p>
+      <p class="body" style="color: var(--ink-soft);">
+        Representation structure — non-exclusive as you requested, semi-exclusive, or our Discovery Portfolio — is the one point we’ll confirm on our call.
+      </p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="divider-label">
+    <span class="text">What a successful year looks like</span>
+    <span class="line"></span>
+    <span class="text" style="color:var(--ink-soft);">09</span>
+  </div>
+  <div class="two-col">
+    <div>
+      <h2 class="headline" style="margin:0;">A few shoot days a month changes the math.</h2>
+    </div>
+    <div class="body" style="color: var(--ink-soft);">
+      <p>
+        At the standard Tier 2 rate — 15 to 29 crew, $2,200/hr over a 10-hour day — each shoot day returns <strong style="color: var(--ink);">$11,000 to you</strong>; the smallest crew still returns $10,000.
+      </p>
+      <p>
+        Thirty shoot days a year, under 10% of the calendar, is roughly <strong style="color: var(--ink);">$330,000</strong> before overtime, prep days and showroom bookings stack on top. Bookings come in bursts — a quiet month, then a three-day TV block — so read this as an annual pace, not a monthly promise.
+      </p>
+      <p>
+        We report monthly. If we’re declining too many inquiries, or the price is meeting resistance, we adjust openly and together.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="cream-deep">
+  <div class="divider-label">
+    <span class="text">From signed to live</span>
+    <span class="line"></span>
+    <span class="text" style="color:var(--ink-soft);">10</span>
+  </div>
+  <h2 class="headline">A concrete path to first bookings.</h2>
+  <div class="timeline">
+    <div class="row">
+      <div class="when">This week</div>
+      <div class="what">
+        <h5>Pricing strategy reviewed.</h5>
+        <p>We walk through this document, settle the representation structure and the family rules, and answer any questions on the agreement.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">On signature</div>
+      <div class="what">
+        <h5>Walkthrough &amp; photography.</h5>
+        <p>One visit: our operations walkthrough and the professional photo shoot, scheduled around your family.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Within ~15 days</div>
+      <div class="what">
+        <h5>Listing goes live at full rate.</h5>
+        <p>Cocoon website and selected production channels, address withheld. Marketing pushes the house to our production and location-manager network.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Ongoing</div>
+      <div class="what">
+        <h5>Inquiry vetting &amp; approvals.</h5>
+        <p>We vet, quote and shortlist every production; you approve before anything confirms.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Every quarter</div>
+      <div class="what">
+        <h5>Pricing review.</h5>
+        <p>We review what productions paid and propose any change; you approve before it goes live.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="callout ink full">
+  <div class="inner">
+    <div class="superhead" style="color: rgba(255,255,255,0.7);">Next steps</div>
+    <h2 class="title" style="font-size: clamp(36px, 6vw, 64px); margin: 18px 0 22px;">Three things to take this live.</h2>
+    <div class="walk" style="margin-top: 48px;">
+      <div class="step" style="border-top-color: var(--terracotta); color: rgba(255,255,255,0.78);">
+        <div class="step-num">Decision 01</div>
+        <h4 style="color: #FFF;">Approve the pricing strategy.</h4>
+        <p style="color: rgba(255,255,255,0.7);">Confirm the $2,000/hr rate, the 10-hour minimum, the $10,000 daily floor and the two proposed production terms.</p>
+      </div>
+      <div class="step" style="border-top-color: var(--terracotta); color: rgba(255,255,255,0.78);">
+        <div class="step-num">Decision 02</div>
+        <h4 style="color: #FFF;">Settle the family rules.</h4>
+        <p style="color: rgba(255,255,255,0.7);">Agree the call-time window, the premium and the relocation fee, and confirm the representation structure.</p>
+      </div>
+      <div class="step" style="border-top-color: var(--terracotta); color: rgba(255,255,255,0.78);">
+        <div class="step-num">Decision 03</div>
+        <h4 style="color: #FFF;">Countersign the agreement.</h4>
+        <p style="color: rgba(255,255,255,0.7);">With the confidentiality terms you asked for. We then schedule the walkthrough and photo shoot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="inner">
+    <div class="sig">
+      <p>Thank you for trusting us with your home. We’ll make sure it earns like a top-tier location while it stays, first and foremost, your family’s house.</p>
+      <p>I’ll be on the other end of the call whenever you’re ready to walk through this together.</p>
+      <div class="name">Eduard Monteagudo Martín</div>
+      <div class="role">Cocoon Flex Spaces &middot; Sales</div>
+    </div>
+    <div class="meta">
+      <p><strong>Prepared for</strong><br/>Ari Friedman<br/>Upper West Side Townhouse</p>
+      <p style="margin-top: 18px;"><strong>Prepared</strong><br/>December 1, 2026</p>
+      <p style="margin-top: 18px;"><strong>Contact</strong><br/>eduard@cocoonflexspaces.com</p>
+    </div>
+  </div>
+</footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous image">&#8249;</button>
+  <figure><img alt="" /><figcaption></figcaption></figure>
+  <button class="lb-nav lb-next" type="button" aria-label="Next image">&#8250;</button>
+</div>
+<style>
+  .zoomable { cursor: zoom-in; transition: opacity .2s ease; }
+  .zoomable:hover { opacity: .92; }
+  .zoomable:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 3px; }
+  .lb { position: fixed; inset: 0; z-index: 1000; background: rgba(20,18,16,.94); display: flex; align-items: center; justify-content: center; padding: 56px 72px; }
+  .lb[hidden] { display: none; }
+  .lb figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .lb img { max-width: 100%; max-height: calc(100vh - 140px); object-fit: contain; display: block; background: #FFF; }
+  .lb figcaption { color: rgba(255,255,255,.8); font-size: 13px; text-align: center; max-width: 720px; }
+  .lb button { position: absolute; background: none; border: 0; color: #FFF; cursor: pointer; width: 48px; height: 48px; font-size: 40px; line-height: 1; opacity: .8; }
+  .lb button:hover, .lb button:focus-visible { opacity: 1; outline: none; }
+  .lb-close { top: 12px; right: 16px; }
+  .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+  @media (max-width: 600px) { .lb { padding: 56px 8px 72px; } .lb-nav { top: auto; bottom: 12px; transform: none; } .lb-prev { left: 30%; } .lb-next { right: 30%; } }
+  @media (max-width: 600px) { .price-table { overflow-x: auto; } .price-table th, .price-table td { padding-left: 8px; padding-right: 8px; } .price-table .guests { white-space: nowrap; } table.compare { table-layout: fixed; width: 100%; } table.compare th, table.compare td { overflow-wrap: anywhere; padding-left: 6px; padding-right: 6px; } }
+</style>
+<script>
+{
+  const imgs = [...document.querySelectorAll('img')].filter(i => !i.closest('.topbar') && !i.closest('.lb'));
+  const lb = document.getElementById('lb'), big = lb.querySelector('img'), cap = lb.querySelector('figcaption');
+  let cur = 0, last = null;
+  const show = n => { cur = (n + imgs.length) % imgs.length; big.src = imgs[cur].currentSrc || imgs[cur].src; big.alt = imgs[cur].alt; cap.textContent = imgs[cur].alt; };
+  const open = n => { last = document.activeElement; show(n); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.lb-close').focus(); };
+  const close = () => { lb.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); };
+  imgs.forEach((im, n) => {
+    im.classList.add('zoomable'); im.tabIndex = 0; im.setAttribute('role', 'button');
+    im.addEventListener('click', () => open(n));
+    im.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(n); } });
+  });
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+}
+</script>
+</body>
+</html>
